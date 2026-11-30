@@ -1,0 +1,503 @@
+/* AugustInnovate Support Chat */
+
+:root {
+    --bg: #eef1f8;
+    --card: rgba(255, 255, 255, .80);
+    --text: #1f2937;
+    --muted: #6b7280;
+    --primary: #c02050;
+    --primary-2: #9d1a45;
+    --bot-bg: rgba(241, 243, 249, .92);
+    --bot-text: #1f2937;
+    --border: rgba(255, 255, 255, .6);
+    --shadow: 0 25px 60px rgba(60, 40, 140, .30);
+
+    /* scene (light = pastel sunrise) */
+    --sky: linear-gradient(180deg, #ffd6e8 0%, #c9b8ff 55%, #9fd8ff 100%);
+    --stars: 0;
+    --orb: radial-gradient(circle at 35% 35%, #fff7d6, #ffb86b 60%, #ff7eb3 100%);
+    --orb-glow: rgba(255, 170, 120, .65);
+    --fog: rgba(255, 200, 230, .65);
+
+    /* SVG waves under the header (colour matches the card) */
+    --wave-1: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='400' height='16' viewBox='0 0 400 20' preserveAspectRatio='none'%3E%3Cpath d='M0 10 Q100 -2 200 10 T400 10 V20 H0 Z' fill='%23ffffff' fill-opacity='.45'/%3E%3C/svg%3E");
+    --wave-2: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='400' height='16' viewBox='0 0 400 20' preserveAspectRatio='none'%3E%3Cpath d='M0 12 Q100 2 200 12 T400 12 V20 H0 Z' fill='%23ffffff' fill-opacity='.9'/%3E%3C/svg%3E");
+}
+
+:root[data-theme="dark"] {
+    --bg: #0f1220;
+    --card: rgba(24, 28, 46, .80);
+    --text: #e5e7eb;
+    --muted: #9ca3af;
+    --bot-bg: rgba(36, 42, 66, .92);
+    --bot-text: #e5e7eb;
+    --border: rgba(255, 255, 255, .08);
+    --shadow: 0 25px 60px rgba(0, 0, 0, .6);
+
+    --sky: linear-gradient(180deg, #0b0f2a 0%, #241a55 55%, #4a2a7a 100%);
+    --stars: 1;
+    --orb: radial-gradient(circle at 35% 35%, #ffffff, #e9eaff 60%, #b8c0ff 100%);
+    --orb-glow: rgba(180, 190, 255, .55);
+    --fog: rgba(40, 25, 100, .75);
+
+    --wave-1: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='400' height='16' viewBox='0 0 400 20' preserveAspectRatio='none'%3E%3Cpath d='M0 10 Q100 -2 200 10 T400 10 V20 H0 Z' fill='%23181c2e' fill-opacity='.45'/%3E%3C/svg%3E");
+    --wave-2: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='400' height='16' viewBox='0 0 400 20' preserveAspectRatio='none'%3E%3Cpath d='M0 12 Q100 2 200 12 T400 12 V20 H0 Z' fill='%23181c2e' fill-opacity='.9'/%3E%3C/svg%3E");
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+    font-family: "Inter", "Segoe UI", system-ui, -apple-system, sans-serif;
+    background: var(--sky);
+    color: var(--text);
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 16px;
+    overflow: hidden;
+}
+
+/* =========================================================
+   PARALLAX SCENE
+   Each .layer is shifted by JS through --tx / --ty
+   (deeper layers = bigger data-depth = move more).
+   Looping motion uses background-position so it never
+   fights with the parallax transform.
+   ========================================================= */
+.scene {
+    position: fixed;
+    inset: 0;
+    z-index: 0;
+    overflow: hidden;
+    background: var(--sky);
+    transition: background .5s;
+}
+
+.scene::after {              /* soft fog at the bottom */
+    content: "";
+    position: absolute;
+    inset: auto 0 0 0;
+    height: 32%;
+    background: linear-gradient(to top, var(--fog), transparent);
+    pointer-events: none;
+}
+
+.layer {
+    position: absolute;
+    inset: -90px;            /* extra room so edges never show while moving */
+    transform: translate3d(var(--tx, 0px), var(--ty, 0px), 0);
+    will-change: transform;
+    pointer-events: none;
+}
+
+/* ---- stars (SVG tile) ---- */
+.layer-stars {
+    background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300'%3E%3Cg fill='white'%3E%3Ccircle cx='20' cy='40' r='1.4'/%3E%3Ccircle cx='90' cy='120' r='1'/%3E%3Ccircle cx='160' cy='30' r='1.8'/%3E%3Ccircle cx='230' cy='90' r='1.2'/%3E%3Ccircle cx='270' cy='200' r='1.5'/%3E%3Ccircle cx='60' cy='230' r='1.1'/%3E%3Ccircle cx='140' cy='180' r='1.6'/%3E%3Ccircle cx='210' cy='260' r='1'/%3E%3C/g%3E%3C/svg%3E");
+    opacity: var(--stars);
+    animation: twinkle 4s ease-in-out infinite alternate;
+}
+
+@keyframes twinkle {
+    from { opacity: calc(var(--stars) * .45); }
+    to   { opacity: var(--stars); }
+}
+
+/* ---- sun / moon with glow ---- */
+.layer-orb {
+    inset: auto;
+    top: 12%;
+    right: 14%;
+    width: 110px;
+    height: 110px;
+    border-radius: 50%;
+    background: var(--orb);
+    box-shadow: 0 0 60px 22px var(--orb-glow);
+    animation: breathe 6s ease-in-out infinite;
+}
+
+@keyframes breathe {
+    50% { box-shadow: 0 0 80px 34px var(--orb-glow); }
+}
+
+/* ---- drifting clouds (SVG tile) ---- */
+.layer-clouds {
+    background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='600' height='180'%3E%3Cg fill='white' opacity='.38'%3E%3Cellipse cx='100' cy='60' rx='70' ry='20'/%3E%3Cellipse cx='140' cy='48' rx='40' ry='18'/%3E%3Cellipse cx='400' cy='110' rx='90' ry='24'/%3E%3Cellipse cx='450' cy='94' rx='50' ry='20'/%3E%3Cellipse cx='280' cy='150' rx='50' ry='12'/%3E%3C/g%3E%3C/svg%3E") repeat-x 0 12% / 600px 180px;
+    animation: drift 90s linear infinite;
+}
+
+@keyframes drift { to { background-position-x: 600px; } }
+
+/* ---- skyline, far (SVG silhouette) ---- */
+.layer-city-far {
+    background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='800' height='200' preserveAspectRatio='none'%3E%3Cpath d='M0 200 V120 h40 V90 h30 V130 h30 V70 h40 V110 h30 V100 h50 V140 h30 V80 h40 V120 h50 V60 h30 V110 h40 V130 h50 V90 h40 V120 h50 V100 h40 V140 h60 V90 h50 V120 h100 V200 Z' fill='%23635bb0' fill-opacity='.38'/%3E%3C/svg%3E") repeat-x 0 calc(100% - 90px) / 800px 34%;
+}
+
+/* ---- skyline, near (with glowing windows) ---- */
+.layer-city-near {
+    background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='600' height='200' preserveAspectRatio='none'%3E%3Cpath d='M0 200 V150 h60 V110 h50 V140 h40 V90 h60 V130 h50 V120 h70 V160 h60 V100 h50 V140 h60 V120 h60 V150 h40 V200 Z' fill='%2335307a' fill-opacity='.62'/%3E%3Cg fill='%23fde68a' opacity='.75'%3E%3Crect x='12' y='165' width='6' height='8'/%3E%3Crect x='36' y='165' width='6' height='8'/%3E%3Crect x='70' y='125' width='6' height='8'/%3E%3Crect x='90' y='145' width='6' height='8'/%3E%3Crect x='120' y='155' width='6' height='8'/%3E%3Crect x='165' y='105' width='6' height='8'/%3E%3Crect x='190' y='128' width='6' height='8'/%3E%3Crect x='222' y='145' width='6' height='8'/%3E%3Crect x='275' y='135' width='6' height='8'/%3E%3Crect x='345' y='175' width='6' height='8'/%3E%3Crect x='410' y='115' width='6' height='8'/%3E%3Crect x='455' y='150' width='6' height='8'/%3E%3Crect x='520' y='135' width='6' height='8'/%3E%3C/g%3E%3C/svg%3E") repeat-x 0 calc(100% - 90px) / 600px 24%;
+}
+
+/* ---- sakura petals (SVG tile, two depths) ---- */
+.layer-sakura,
+.layer-sakura-front {
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='400' height='400'%3E%3Cg fill='%23ffc2dd'%3E%3Cellipse cx='40' cy='50' rx='6' ry='3.5' transform='rotate(35 40 50)'/%3E%3Cellipse cx='150' cy='170' rx='5' ry='3' transform='rotate(-30 150 170)'/%3E%3Cellipse cx='300' cy='80' rx='6' ry='3.5' transform='rotate(70 300 80)'/%3E%3Cellipse cx='350' cy='300' rx='5' ry='3' transform='rotate(10 350 300)'/%3E%3Cellipse cx='220' cy='330' rx='6' ry='3.5' transform='rotate(-55 220 330)'/%3E%3Cellipse cx='70' cy='290' rx='5' ry='3' transform='rotate(50 70 290)'/%3E%3C/g%3E%3Cg fill='%23ff9ecb'%3E%3Cellipse cx='110' cy='110' rx='4' ry='2.5' transform='rotate(20 110 110)'/%3E%3Cellipse cx='260' cy='230' rx='4' ry='2.5' transform='rotate(-40 260 230)'/%3E%3C/g%3E%3C/svg%3E");
+}
+
+.layer-sakura {
+    background-size: 400px 400px;
+    opacity: .75;
+    animation: fall 22s linear infinite;
+}
+
+.layer-sakura-front {
+    background-size: 640px 640px;
+    opacity: .95;
+    filter: drop-shadow(0 0 4px rgba(255, 158, 203, .8));
+    animation: fall-front 14s linear infinite;
+}
+
+@keyframes fall       { to { background-position: -400px 400px; } }
+@keyframes fall-front { to { background-position: -640px 640px; } }
+
+/* =========================================================
+   ANIME SUPPORT GIRL (inline SVG in the HTML)
+   ========================================================= */
+.anime {
+    position: fixed;
+    bottom: -24px;
+    left: calc(50% - 220px - 270px);
+    width: 250px;
+    z-index: 1;
+    pointer-events: none;
+    transform: translate3d(var(--tx, 0px), var(--ty, 0px), 0);
+}
+
+.anime-svg {
+    display: block;
+    width: 100%;
+    overflow: visible;
+    filter: drop-shadow(0 12px 28px rgba(110, 70, 220, .5));
+    animation: float 5s ease-in-out infinite;
+}
+
+@keyframes float { 50% { transform: translateY(-10px); } }
+
+/* blinking */
+.eye {
+    transform-box: fill-box;
+    transform-origin: center;
+    animation: blink 5s infinite;
+}
+@keyframes blink {
+    0%, 92%, 100% { transform: scaleY(1); }
+    95%           { transform: scaleY(.08); }
+}
+
+/* hair sway */
+.hair-back, .hair-side {
+    transform-box: fill-box;
+    transform-origin: 50% 0%;
+    animation: sway 4.5s ease-in-out infinite;
+}
+.hair-side.r { animation-delay: -1.2s; }
+@keyframes sway {
+    0%, 100% { transform: rotate(-1.6deg); }
+    50%      { transform: rotate(1.6deg); }
+}
+
+.ahoge {
+    transform-box: fill-box;
+    transform-origin: 50% 100%;
+    animation: ahoge 3s ease-in-out infinite;
+}
+@keyframes ahoge { 50% { transform: rotate(10deg); } }
+
+/* pupils are moved by JS, add a smooth feel */
+.pupil { transition: transform .08s linear; }
+
+/* twinkling SVG sparkles */
+.sp {
+    fill: #fff7c2;
+    transform-box: fill-box;
+    transform-origin: center;
+    animation: spark 2.6s ease-in-out infinite;
+    filter: drop-shadow(0 0 6px #fff7c2);
+}
+.sp.s2 { animation-delay: .8s; }
+.sp.s3 { animation-delay: 1.6s; }
+@keyframes spark {
+    0%, 100% { transform: scale(.3) rotate(0);     opacity: .2; }
+    50%      { transform: scale(1)  rotate(45deg); opacity: 1; }
+}
+
+/* speech bubble */
+.anime-bubble {
+    position: absolute;
+    top: -48px;
+    left: 18px;
+    background: #fff;
+    color: #3b2f6b;
+    font-size: .82rem;
+    font-weight: 600;
+    padding: 8px 14px;
+    border-radius: 14px;
+    box-shadow: 0 8px 20px rgba(60, 40, 140, .25);
+    opacity: 0;
+    transform: scale(.6);
+    transform-origin: 20% 100%;
+    animation: bubble 9s ease-in-out 1.5s infinite;
+}
+.anime-bubble::after {
+    content: "";
+    position: absolute;
+    bottom: -7px;
+    left: 26px;
+    border: 7px solid transparent;
+    border-top-color: #fff;
+    border-bottom: 0;
+}
+@keyframes bubble {
+    0%, 100% { opacity: 0; transform: scale(.6); }
+    8%, 55%  { opacity: 1; transform: scale(1); }
+    65%      { opacity: 0; transform: scale(.6); }
+}
+
+/* =========================================================
+   CHAT CARD (glass + 3D tilt driven by the mouse)
+   ========================================================= */
+.chat-container {
+    position: relative;
+    z-index: 2;
+    width: 100%;
+    max-width: 440px;
+    height: min(720px, 94vh);
+    background: var(--card);
+    -webkit-backdrop-filter: blur(18px) saturate(1.35);
+    backdrop-filter: blur(18px) saturate(1.35);
+    border-radius: 22px;
+    box-shadow: var(--shadow);
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    border: 1px solid var(--border);
+    transform: perspective(1200px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg));
+    transition: background .3s;
+}
+
+/* Header */
+.chat-header {
+    position: relative;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 16px 18px 26px;
+    color: #fff;
+    background: linear-gradient(135deg, var(--primary), var(--primary-2));
+    overflow: hidden;
+}
+
+/* animated SVG waves along the header edge (two speeds = mini parallax) */
+.chat-header::before,
+.chat-header::after {
+    content: "";
+    position: absolute;
+    left: 0; right: 0; bottom: -1px;
+    height: 16px;
+    background-repeat: repeat-x;
+    background-size: 400px 16px;
+    pointer-events: none;
+}
+.chat-header::before { background-image: var(--wave-1); animation: wave 9s linear infinite reverse; }
+.chat-header::after  { background-image: var(--wave-2); animation: wave 6s linear infinite; }
+
+@keyframes wave { to { background-position-x: 400px; } }
+
+.avatar {
+    position: relative;
+    width: 42px; height: 42px;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, .22);
+    display: grid; place-items: center;
+    font-weight: 700; font-size: 1.1rem;
+    animation: ring 3s ease-in-out infinite;
+}
+.avatar svg { width: 26px; height: 26px; display: block; }
+@keyframes ring {
+    0%, 100% { box-shadow: 0 0 0 0 rgba(255, 255, 255, .45); }
+    50%      { box-shadow: 0 0 0 8px rgba(255, 255, 255, 0); }
+}
+
+.header-text { flex: 1; min-width: 0; z-index: 1; }
+.header-text h2 { font-size: 1.05rem; font-weight: 600; }
+.header-text p { font-size: .76rem; opacity: .92; display: flex; align-items: center; gap: 6px; margin-top: 2px; }
+
+.status-dot {
+    width: 8px; height: 8px; border-radius: 50%;
+    background: #4ade80;
+    box-shadow: 0 0 0 0 rgba(74, 222, 128, .7);
+    animation: pulse 2s infinite;
+}
+@keyframes pulse {
+    70%  { box-shadow: 0 0 0 7px rgba(74, 222, 128, 0); }
+    100% { box-shadow: 0 0 0 0 rgba(74, 222, 128, 0); }
+}
+
+.header-actions { display: flex; gap: 4px; z-index: 1; }
+.icon-btn {
+    background: rgba(255, 255, 255, .15);
+    border: none; color: #fff;
+    width: 34px; height: 34px;
+    border-radius: 10px; cursor: pointer;
+    font-size: .95rem;
+    transition: background .2s, transform .2s;
+}
+.icon-btn:hover { background: rgba(255, 255, 255, .3); transform: rotate(12deg) scale(1.08); }
+
+/* Messages */
+.chat-box {
+    flex: 1;
+    overflow-y: auto;
+    padding: 18px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    scrollbar-width: thin;
+}
+
+.message {
+    display: flex;
+    flex-direction: column;
+    max-width: 82%;
+    animation: pop .25s ease;
+}
+@keyframes pop {
+    from { opacity: 0; transform: translateY(8px) scale(.98); }
+    to   { opacity: 1; transform: none; }
+}
+
+.bubble {
+    padding: 10px 14px;
+    font-size: .93rem;
+    line-height: 1.5;
+    word-wrap: break-word;
+    overflow-wrap: anywhere;
+}
+.bubble a { color: inherit; text-decoration: underline; }
+
+.bot-message { align-self: flex-start; }
+.bot-message .bubble {
+    background: var(--bot-bg);
+    color: var(--bot-text);
+    border-radius: 16px 16px 16px 4px;
+}
+
+.user-message { align-self: flex-end; align-items: flex-end; }
+.user-message .bubble {
+    background: linear-gradient(135deg, var(--primary), var(--primary-2));
+    color: #fff;
+    border-radius: 16px 16px 4px 16px;
+    box-shadow: 0 6px 16px rgba(192, 32, 80, .3);
+}
+
+.time { font-size: .68rem; color: var(--muted); margin-top: 3px; padding: 0 4px; }
+
+/* Typing indicator */
+.typing .bubble { display: flex; gap: 4px; padding: 14px 16px; }
+.dot {
+    width: 7px; height: 7px; border-radius: 50%;
+    background: var(--muted);
+    animation: bounce 1.2s infinite;
+}
+.dot:nth-child(2) { animation-delay: .15s; }
+.dot:nth-child(3) { animation-delay: .3s; }
+@keyframes bounce {
+    0%, 60%, 100% { transform: translateY(0); opacity: .5; }
+    30%           { transform: translateY(-5px); opacity: 1; }
+}
+
+/* Quick replies */
+.quick-replies { display: flex; flex-wrap: wrap; gap: 8px; padding: 0 18px 12px; }
+.quick-replies.hidden { display: none; }
+.chip {
+    border: 1px solid var(--primary);
+    background: transparent;
+    color: var(--primary);
+    padding: 7px 13px;
+    border-radius: 999px;
+    font-size: .82rem;
+    cursor: pointer;
+    transition: all .2s;
+}
+.chip:hover {
+    background: var(--primary);
+    color: #fff;
+    transform: translateY(-2px);
+    box-shadow: 0 6px 14px rgba(192, 32, 80, .4);
+}
+
+/* Input */
+.chat-input-area {
+    display: flex;
+    gap: 10px;
+    padding: 14px 16px;
+    border-top: 1px solid rgba(120, 120, 160, .18);
+}
+.chat-input-area input {
+    flex: 1;
+    border: 1px solid rgba(120, 120, 160, .22);
+    background: var(--bot-bg);
+    color: var(--text);
+    padding: 12px 16px;
+    border-radius: 999px;
+    font-size: .93rem;
+    outline: none;
+    transition: border .2s, box-shadow .2s;
+}
+.chat-input-area input:focus {
+    border-color: var(--primary);
+    box-shadow: 0 0 0 3px rgba(192, 32, 80, .18);
+}
+.chat-input-area button {
+    width: 46px; height: 46px;
+    border: none; border-radius: 50%;
+    background: linear-gradient(135deg, var(--primary), var(--primary-2));
+    color: #fff; cursor: pointer;
+    display: grid; place-items: center;
+    transition: transform .15s, opacity .2s, box-shadow .2s;
+}
+.chat-input-area button:hover:not(:disabled) {
+    transform: scale(1.08) rotate(-8deg);
+    box-shadow: 0 6px 18px rgba(157, 26, 69, .55);
+}
+.chat-input-area button:disabled { opacity: .5; cursor: not-allowed; }
+
+/* =========================================================
+   RESPONSIVE + ACCESSIBILITY
+   ========================================================= */
+@media (max-width: 1000px) {
+    .anime { display: none; }          /* not enough room beside the chat */
+}
+
+@media (max-height: 600px) {
+    .anime-bubble { display: none; }
+}
+
+@media (max-width: 480px) {
+    body { padding: 0; }
+    .chat-container {
+        height: 100vh;
+        max-width: 100%;
+        border-radius: 0;
+        border: none;
+        transform: none;
+    }
+    .layer-orb { width: 70px; height: 70px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+        animation: none !important;
+        transition: none !important;
+    }
+}

@@ -1,0 +1,218 @@
+{
+  "company": "AugustInnovate",
+  "note": "Tailored for a CRM, Salesforce, Freshworks and cash flow management company. Replace every [BRACKETED] value with your real details before going live.",
+  "fallback": "I'm not sure about that one yet. Our team can help directly: 📧 [support@augustinnovate.com] or 📞 [+91-XXXXXXXXXX]. You can also book a free consultation and we'll get back to you.",
+  "articles": [
+    
+    {
+      "id": "greeting",
+      "title": "Greeting",
+      "category": "General",
+      "keywords": ["hi", "hello", "hey", "good morning", "good afternoon", "good evening"],
+      "answer": "Hi there! 👋 Welcome to AugustInnovate. I can help with **CRM implementation, Salesforce, Freshworks, cash flow management, support and pricing**. What would you like to know?"
+    },
+    {
+      "id": "about-us",
+      "title": "About AugustInnovate",
+      "category": "General",
+      "keywords": ["about", "who are you", "company", "what do you do", "what is augustinnovate", "tell me about"],
+      "answer": "AugustInnovate helps businesses grow and stay financially healthy. We do three things:\n• **CRM solutions** for your sales, service and marketing teams\n• **Salesforce & Freshworks** consulting, implementation and support\n• **Cash flow management** so you always know where your money is\nFounded in [YEAR], we've helped [NUMBER]+ clients across [industries]."
+    },
+    {
+      "id": "services",
+      "title": "Our Services",
+      "category": "Services",
+      "keywords": ["services", "what do you offer", "solutions", "offerings", "what can you do"],
+      "answer": "Here's what we offer:\n• **CRM setup & management**: custom CRM for sales, support and marketing\n• **Salesforce services**: implementation, customization, integration, admin support\n• **Freshworks services**: Freshsales, Freshdesk and more, set up and managed\n• **Cash flow management**: forecasting, invoicing, collections and reporting\nWhich one are you interested in?"
+    },
+    {
+      "id": "what-is-crm",
+      "title": "What is a CRM?",
+      "category": "CRM",
+      "keywords": ["what is crm", "what is a crm", "crm meaning", "crm mean", "explain crm", "why crm", "need a crm"],
+      "answer": "A **CRM (Customer Relationship Management)** system keeps all your customer data, leads, deals, conversations and support tickets in one place. It helps you:\n• Track leads and close deals faster\n• Never miss a follow-up\n• Give customers better support\n• Get clear sales reports\nWe help you choose, set up and manage the right CRM for your business."
+    },
+    {
+      "id": "crm-services",
+      "title": "CRM Implementation Services",
+      "category": "CRM",
+      "keywords": ["crm", "crm implementation", "crm setup", "crm development", "crm customization", "crm solution", "crm services"],
+      "answer": "We handle your CRM end to end:\n1. **Discovery**: understand your sales process and goals\n2. **Setup**: configure pipelines, fields, users and automations\n3. **Data migration**: move data from Excel or your old CRM safely\n4. **Training**: hands-on sessions for your team\n5. **Ongoing support**: admin help, reports and improvements\nTypical go-live time: **[4–8] weeks**."
+    },
+    {
+      "id": "crm-choose",
+      "title": "Which CRM Should I Choose?",
+      "category": "CRM",
+      "keywords": ["which crm", "best crm", "choose crm", "salesforce vs freshworks", "compare crm", "crm comparison", "recommend crm", "salesforce or freshworks"],
+      "answer": "It depends on your size and needs:\n• **Salesforce**: best for larger or complex businesses needing deep customization and integrations\n• **Freshworks (Freshsales / Freshdesk)**: simple, fast to set up and budget-friendly, ideal for small and growing teams\nTell us your team size and goals and we'll recommend the best fit, free of charge. Book a consultation: [https://www.augustinnovate.com/consultation]."
+    },
+    {
+      "id": "crm-migration",
+      "title": "CRM Data Migration",
+      "category": "CRM",
+      "keywords": ["migration", "migrate", "data migration", "import data", "move data", "switch crm", "excel to crm", "import contacts"],
+      "answer": "We can migrate your data from **Excel/CSV, Zoho, HubSpot, Salesforce, Freshworks or any other system**. We clean duplicates, map fields and test everything before go-live, so nothing gets lost. Your existing system stays untouched until you're happy."
+    },
+    {
+      "id": "crm-integration",
+      "title": "CRM Integrations",
+      "category": "CRM",
+      "keywords": ["integration", "integrate", "connect", "api", "whatsapp integration", "email integration", "tally", "quickbooks", "zoho books", "accounting integration"],
+      "answer": "We integrate your CRM with the tools you already use:\n• Email & calendar (Gmail, Outlook)\n• WhatsApp & telephony\n• Accounting tools (Tally, QuickBooks, Zoho Books)\n• Websites, forms and ad platforms\n• Payment gateways\nNeed something specific? Tell us the tool and we'll confirm."
+    },
+    {
+      "id": "salesforce-services",
+      "title": "Salesforce Services",
+      "category": "Salesforce",
+      "keywords": ["salesforce", "sfdc", "salesforce services", "salesforce implementation", "salesforce consulting", "sales cloud", "service cloud"],
+      "answer": "We offer complete **Salesforce services**:\n• Implementation of **Sales Cloud, Service Cloud** and more\n• Custom objects, fields, flows and automation\n• Apex/LWC development for custom needs\n• Integrations with your other systems\n• Reports and dashboards\n• Admin support and training\nHow can we help with Salesforce?"
+    },
+    {
+      "id": "salesforce-admin-support",
+      "title": "Salesforce Admin Support",
+      "category": "Salesforce",
+      "keywords": ["salesforce admin", "managed services", "salesforce support", "salesforce maintenance", "admin as a service", "salesforce help"],
+      "answer": "Don't have an in-house admin? Our **managed Salesforce admin service** covers user management, new fields and reports, automation fixes, data cleanup and release management for a fixed monthly fee of ₹[X]. Typical response time: **[within 4 business hours]**."
+    },
+    {
+      "id": "salesforce-custom-dev",
+      "title": "Salesforce Customization & Development",
+      "category": "Salesforce",
+      "keywords": ["apex", "lwc", "lightning", "salesforce development", "salesforce customization", "custom app", "salesforce flow", "salesforce automation"],
+      "answer": "Our certified developers build custom **Lightning components, Apex triggers, Flows and approval processes** so Salesforce matches your exact workflow. We follow best practice, test in a sandbox first and document everything."
+    },
+    {
+      "id": "salesforce-training",
+      "title": "Salesforce Training",
+      "category": "Salesforce",
+      "keywords": ["salesforce training", "train my team", "user training", "salesforce course", "learn salesforce"],
+      "answer": "We run role-based **Salesforce training** for sales reps, managers and admins, either live online or at your office, with recorded sessions and quick-reference guides for new joiners."
+    },
+    {
+      "id": "freshworks-services",
+      "title": "Freshworks Services",
+      "category": "Freshworks",
+      "keywords": ["freshworks", "freshsales", "freshdesk", "freshservice", "freshchat", "freshmarketer", "freshworks services", "freshworks partner", "freshworks crm"],
+      "answer": "We implement and manage the **Freshworks** suite:\n• **Freshsales**: sales CRM and pipeline\n• **Freshdesk**: customer support ticketing\n• **Freshchat**: live chat and messaging\n• **Freshservice**: IT service management\nSetup, customization, migration, integrations and ongoing support are all included in our packages."
+    },
+    {
+      "id": "freshworks-setup",
+      "title": "Freshworks Setup & Customization",
+      "category": "Freshworks",
+      "keywords": ["freshworks setup", "freshdesk setup", "freshsales setup", "freshdesk automation", "freshworks customization", "ticket automation", "freshdesk workflow"],
+      "answer": "Our Freshworks setup includes pipelines or ticket views, automation rules, SLAs, email and WhatsApp channels, reports and team training. Most Freshworks projects go live in **[2–4] weeks**."
+    },
+    {
+      "id": "cashflow-services",
+      "title": "Cash Flow Management",
+      "category": "Cash Flow",
+      "keywords": ["cash flow", "cashflow", "cash flow management", "manage cash", "cash management", "working capital", "cash flow service"],
+      "answer": "We help you manage your company's **cash flow** so you never get caught short:\n• Cash flow tracking and **13-week forecasting**\n• Invoicing and **collections follow-up**\n• Payables planning and payment scheduling\n• Monthly cash flow reports and dashboards\n• Alerts when cash is running low\nWe can work alongside your accountant or finance team."
+    },
+    {
+      "id": "cashflow-forecasting",
+      "title": "Cash Flow Forecasting",
+      "category": "Cash Flow",
+      "keywords": ["forecast", "forecasting", "cash forecast", "projection", "predict cash", "runway", "budget planning"],
+      "answer": "Our **cash flow forecast** shows expected money in and out for the coming weeks and months, based on your invoices, bills, payroll and sales pipeline. You'll see shortfalls early and can plan funding or spending in advance. Forecasts are updated **[weekly/monthly]**."
+    },
+    {
+      "id": "cashflow-collections",
+      "title": "Invoice Collections & Receivables",
+      "category": "Cash Flow",
+      "keywords": ["collections", "overdue", "receivables", "late payment", "unpaid invoices", "outstanding", "payment reminder", "dso", "pending payments"],
+      "answer": "We reduce late payments with automated **payment reminders**, clear aging reports and a follow-up process for overdue invoices, so you get paid faster. Clients typically cut overdue invoices by **[X]%** within [3] months."
+    },
+    {
+      "id": "crm-plus-cashflow",
+      "title": "CRM + Cash Flow Together",
+      "category": "Cash Flow",
+      "keywords": ["crm and cash flow", "sales to cash", "link crm accounting", "crm finance", "pipeline forecast", "deal to invoice"],
+      "answer": "This is where we're different: we connect your **CRM and your finances**. When a deal is won, the invoice is raised, payment is tracked and your cash flow forecast updates automatically. You see sales pipeline and money in the bank in one view."
+    },
+    {
+      "id": "reporting-dashboards",
+      "title": "Reports & Dashboards",
+      "category": "CRM",
+      "keywords": ["reports", "dashboard", "dashboards", "analytics", "reporting", "kpi", "sales report", "bi"],
+      "answer": "We build clear dashboards for sales performance, pipeline health, support SLAs and cash position, so owners and managers can see what matters in seconds, not spreadsheets."
+    },
+    {
+      "id": "pricing",
+      "title": "Pricing",
+      "category": "Pricing",
+      "keywords": ["pricing", "price", "cost", "how much", "charges", "fees", "rates", "quote", "quotation", "budget"],
+      "answer": "Pricing depends on the service and scope:\n• **CRM / Salesforce / Freshworks implementation**: from ₹[X] (one-time project)\n• **Managed admin & support**: from ₹[Y]/month\n• **Cash flow management**: from ₹[Z]/month\nSoftware licences (Salesforce, Freshworks) are billed separately by the vendor. For an exact quote, share your requirements at [sales@augustinnovate.com]."
+    },
+    {
+      "id": "licenses",
+      "title": "Software Licences",
+      "category": "Pricing",
+      "keywords": ["license", "licence", "licenses", "subscription cost", "buy salesforce", "buy freshworks", "user licence", "per user"],
+      "answer": "We're a partner, so we can help you **purchase and manage Salesforce and Freshworks licences** and advise on the plan that fits your budget. Licence fees are paid to the vendor and are separate from our service fees."
+    },
+    {
+      "id": "free-consultation",
+      "title": "Free Consultation & Demo",
+      "category": "Sales",
+      "keywords": ["demo", "consultation", "free consultation", "book a call", "meeting", "talk to sales", "schedule", "appointment", "trial"],
+      "answer": "Yes! We offer a **free [30]-minute consultation** where we review your process and suggest the best solution. Book here: [https://www.augustinnovate.com/consultation] or email [sales@augustinnovate.com]."
+    },
+    {
+      "id": "timeline",
+      "title": "Project Timeline",
+      "category": "Services",
+      "keywords": ["timeline", "how long", "duration", "time to implement", "go live", "turnaround", "how many weeks"],
+      "answer": "Typical timelines:\n• **Freshworks setup**: [2–4] weeks\n• **CRM implementation**: [4–8] weeks\n• **Salesforce implementation**: [6–12] weeks\n• **Cash flow setup**: [2–3] weeks\nExact timing depends on your data and customization needs. We share a clear plan before we start."
+    },
+    {
+      "id": "industries",
+      "title": "Industries We Serve",
+      "category": "General",
+      "keywords": ["industries", "industry", "sectors", "who do you work with", "clients", "customers", "case study", "experience"],
+      "answer": "We work with businesses in **[real estate, education, manufacturing, healthcare, IT services, retail and finance]**. See our case studies at [https://www.augustinnovate.com/case-studies]."
+    },
+    {
+      "id": "support-existing",
+      "title": "Support for Existing Clients",
+      "category": "Support",
+      "keywords": ["support", "help", "issue", "problem", "not working", "error", "bug", "ticket", "existing client", "raise ticket", "complaint"],
+      "answer": "Sorry you're facing an issue! Existing clients can:\n1. Raise a ticket at [https://support.augustinnovate.com]\n2. Email [support@augustinnovate.com] with your company name, a screenshot and a short description\n3. For urgent issues, call [+91-XXXXXXXXXX]\nWe respond within **[4 business hours]** for standard plans."
+    },
+    {
+      "id": "data-security",
+      "title": "Data Security & Privacy",
+      "category": "Legal",
+      "keywords": ["security", "secure", "safe", "privacy", "confidential", "data protection", "nda", "gdpr", "data safety"],
+      "answer": "Your business and financial data is confidential. We work under an **NDA**, use role-based access, keep data encrypted and only access your systems with your permission. Read our policy at [https://www.augustinnovate.com/privacy]."
+    },
+    {
+      "id": "contact-us",
+      "title": "Contact Us",
+      "category": "Support",
+      "keywords": ["contact", "phone", "email", "call", "reach", "address", "location", "office", "talk to human", "agent", "customer care"],
+      "answer": "You can reach us at:\n📧 [support@augustinnovate.com]\n📞 [+91-XXXXXXXXXX]\n📍 [Office address, City]\nWe usually reply within **[24 hours]**."
+    },
+    {
+      "id": "working-hours",
+      "title": "Working Hours",
+      "category": "Support",
+      "keywords": ["hours", "working hours", "timing", "timings", "open", "available", "business hours", "when are you open"],
+      "answer": "Our team is available **Monday to Saturday, [9:30 AM – 6:30 PM IST]**. This chat is available 24/7, and messages sent after hours are answered the next working day."
+    },
+    {
+      "id": "careers",
+      "title": "Careers",
+      "category": "General",
+      "keywords": ["job", "jobs", "career", "careers", "hiring", "vacancy", "internship", "work with you", "openings"],
+      "answer": "We're hiring **Salesforce developers, CRM consultants and finance analysts**. See open roles at [https://www.augustinnovate.com/careers] or send your resume to [careers@augustinnovate.com]."
+    },
+    {
+      "id": "thanks-bye",
+      "title": "Thanks & Goodbye",
+      "category": "General",
+      "keywords": ["thanks", "thank you", "bye", "goodbye", "ok thanks", "great"],
+      "answer": "You're welcome! 😊 If you'd like a free consultation, just ask. Have a great day!"
+    }
+  ]
+}

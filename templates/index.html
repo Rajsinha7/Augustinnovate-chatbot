@@ -1,0 +1,364 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AugustInnovate Support Center</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <!-- Parallax background (moved by JS, styled in style.css) -->
+    <div class="scene" aria-hidden="true">
+        <div class="layer layer-stars"        data-depth="0.03"></div>
+        <div class="layer layer-orb"          data-depth="0.06"></div>
+        <div class="layer layer-clouds"       data-depth="0.12"></div>
+        <div class="layer layer-city-far"     data-depth="0.20"></div>
+        <div class="layer layer-city-near"    data-depth="0.32"></div>
+        <div class="layer layer-sakura"       data-depth="0.50"></div>
+        <div class="layer layer-sakura-front" data-depth="0.95"></div>
+    </div>
+
+    <!-- Original anime-style support girl (SVG) -->
+    <div class="anime" data-depth="0.75" aria-hidden="true">
+        <div class="anime-bubble">Need help? Ask me! ✨</div>
+        <svg class="anime-svg" viewBox="0 0 220 300" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+                <linearGradient id="hairG" x1="0" y1="0" x2="0" y2="1">
+                    <stop offset="0" stop-color="#8b5cf6"/>
+                    <stop offset="1" stop-color="#f0abfc"/>
+                </linearGradient>
+                <linearGradient id="eyeG" x1="0" y1="0" x2="0" y2="1">
+                    <stop offset="0" stop-color="#4338ca"/>
+                    <stop offset="1" stop-color="#38bdf8"/>
+                </linearGradient>
+                <radialGradient id="blushG">
+                    <stop offset="0" stop-color="#fb7185" stop-opacity=".65"/>
+                    <stop offset="1" stop-color="#fb7185" stop-opacity="0"/>
+                </radialGradient>
+            </defs>
+
+            <!-- sparkles -->
+            <path class="sp s1" d="M20 60 l3 9 9 3 -9 3 -3 9 -3 -9 -9 -3 9 -3z"/>
+            <path class="sp s2" d="M198 96 l2.5 7 7 2.5 -7 2.5 -2.5 7 -2.5 -7 -7 -2.5 7 -2.5z"/>
+            <path class="sp s3" d="M190 20 l2 6 6 2 -6 2 -2 6 -2 -6 -6 -2 6 -2z"/>
+
+            <!-- back hair -->
+            <path class="hair-back" d="M38 120 C14 175 26 245 58 276 L86 252 L110 284 L134 252 L162 276 C194 245 206 175 182 120 Z" fill="url(#hairG)"/>
+
+            <!-- body, neck, sailor collar, ribbon -->
+            <path d="M52 300 C52 258 78 240 110 240 C142 240 168 258 168 300Z" fill="#f8fafc"/>
+            <rect x="98" y="190" width="24" height="72" rx="10" fill="#ffd9c7"/>
+            <path d="M66 258 C82 244 98 246 110 262 C122 246 138 244 154 258 L166 300 L54 300Z" fill="#6366f1"/>
+            <path d="M110 262 l-16 -8 l2 18z M110 262 l16 -8 l-2 18z" fill="#f472b6"/>
+            <circle cx="110" cy="262" r="4" fill="#ec4899"/>
+
+            <!-- ears + face -->
+            <ellipse cx="50" cy="142" rx="8" ry="12" fill="#ffe6d8"/>
+            <ellipse cx="170" cy="142" rx="8" ry="12" fill="#ffe6d8"/>
+            <ellipse cx="110" cy="138" rx="60" ry="66" fill="#ffe6d8"/>
+
+            <!-- side locks -->
+            <path class="hair-side l" d="M48 120 C40 160 46 200 62 222 C60 186 64 150 70 118Z" fill="url(#hairG)"/>
+            <path class="hair-side r" d="M172 120 C180 160 174 200 158 222 C160 186 156 150 150 118Z" fill="url(#hairG)"/>
+
+            <!-- blush, nose, mouth -->
+            <ellipse cx="66"  cy="168" rx="13" ry="7" fill="url(#blushG)"/>
+            <ellipse cx="154" cy="168" rx="13" ry="7" fill="url(#blushG)"/>
+            <path d="M108 163 q2 2 4 0" stroke="#e9a88f" stroke-width="2" fill="none" stroke-linecap="round"/>
+            <path d="M100 177 Q110 189 120 177 Z" stroke="#be185d" stroke-width="3" fill="#fb7185" stroke-linecap="round" stroke-linejoin="round"/>
+
+            <!-- eyes -->
+            <g class="eye eye-l">
+                <ellipse cx="84" cy="144" rx="14" ry="19" fill="#fff"/>
+                <ellipse cx="84" cy="146" rx="11.5" ry="16" fill="url(#eyeG)"/>
+                <g class="pupil">
+                    <ellipse cx="84" cy="148" rx="6" ry="9.5" fill="#1e1b4b"/>
+                    <circle cx="79.5" cy="140" r="4" fill="#fff"/>
+                    <circle cx="88" cy="152" r="2" fill="#fff"/>
+                </g>
+                <path d="M69 138 C74 126 94 126 99 138" stroke="#2d1b4e" stroke-width="3.5" fill="none" stroke-linecap="round"/>
+            </g>
+            <g class="eye eye-r">
+                <ellipse cx="136" cy="144" rx="14" ry="19" fill="#fff"/>
+                <ellipse cx="136" cy="146" rx="11.5" ry="16" fill="url(#eyeG)"/>
+                <g class="pupil">
+                    <ellipse cx="136" cy="148" rx="6" ry="9.5" fill="#1e1b4b"/>
+                    <circle cx="131.5" cy="140" r="4" fill="#fff"/>
+                    <circle cx="140" cy="152" r="2" fill="#fff"/>
+                </g>
+                <path d="M121 138 C126 126 146 126 151 138" stroke="#2d1b4e" stroke-width="3.5" fill="none" stroke-linecap="round"/>
+            </g>
+
+            <!-- bangs + ahoge -->
+            <path d="M46 132 C38 62 82 30 110 30 C142 30 184 62 174 132 C166 104 152 90 138 84 C128 104 104 104 92 86 C74 92 56 108 46 132Z" fill="url(#hairG)"/>
+            <path d="M80 52 C96 42 120 42 136 52" stroke="#fff" stroke-opacity=".35" stroke-width="4" fill="none" stroke-linecap="round"/>
+            <path class="ahoge" d="M110 32 C98 8 128 2 120 26" stroke="#8b5cf6" stroke-width="5" fill="none" stroke-linecap="round"/>
+
+            <!-- brows -->
+            <path d="M72 118 Q84 112 96 117"  stroke="#5b3a8a" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+            <path d="M124 117 Q136 112 148 118" stroke="#5b3a8a" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+
+            <!-- support headset -->
+            <path d="M44 130 C36 10 184 10 176 130" stroke="#334155" stroke-width="7" fill="none" stroke-linecap="round"/>
+            <rect x="34"  y="118" width="16" height="38" rx="8" fill="#334155"/>
+            <rect x="170" y="118" width="16" height="38" rx="8" fill="#334155"/>
+            <rect x="38"  y="126" width="8"  height="22" rx="4" fill="#f472b6"/>
+            <rect x="174" y="126" width="8"  height="22" rx="4" fill="#f472b6"/>
+            <path d="M40 150 C38 190 66 200 90 192" stroke="#334155" stroke-width="4" fill="none" stroke-linecap="round"/>
+            <circle cx="92" cy="192" r="6" fill="#334155"/>
+            <circle cx="92" cy="192" r="3" fill="#f472b6"/>
+        </svg>
+    </div>
+
+    <main class="chat-container" role="main" aria-label="Support chat">
+        <!-- Header -->
+        <header class="chat-header">
+            <div class="avatar" aria-hidden="true">
+                <svg viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <circle cx="16" cy="16" r="13" stroke="#fff" stroke-width="2.6"/>
+                    <circle cx="16" cy="16" r="6.6" stroke="#fff" stroke-width="3.4"/>
+                </svg>
+            </div>
+            <div class="header-text">
+                <h2>AugustInnovate Support</h2>
+                <p><span class="status-dot"></span>Online · We typically reply instantly</p>
+            </div>
+            <div class="header-actions">
+                <button class="icon-btn" id="themeBtn" title="Toggle dark mode" aria-label="Toggle dark mode">🌓</button>
+                <button class="icon-btn" id="clearBtn" title="Clear chat" aria-label="Clear chat">🗑️</button>
+            </div>
+        </header>
+
+        <!-- Messages -->
+        <section class="chat-box" id="chatBox" aria-live="polite"></section>
+
+        <!-- Quick replies -->
+        <div class="quick-replies" id="quickReplies">
+            <button class="chip">💰 Pricing</button>
+            <button class="chip">🛠️ Services</button>
+            <button class="chip">📞 Contact us</button>
+            <button class="chip">🕒 Working hours</button>
+        </div>
+
+        <!-- Input -->
+        <form class="chat-input-area" id="chatForm" autocomplete="off">
+            <input type="text" id="userInput" placeholder="Type your question here..." maxlength="500" aria-label="Your message">
+            <button type="submit" id="sendBtn" aria-label="Send message">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="22" y1="2" x2="11" y2="13"></line><polygon points="22 2 15 22 11 13 2 9 22 2"></polygon></svg>
+            </button>
+        </form>
+    </main>
+
+    <script>
+        const chatBox = document.getElementById("chatBox");
+        const form = document.getElementById("chatForm");
+        const input = document.getElementById("userInput");
+        const sendBtn = document.getElementById("sendBtn");
+        const quick = document.getElementById("quickReplies");
+        const STORE_KEY = "ai_chat_history_v1";
+        const WELCOME = "Hello! Welcome to AugustInnovate. How can I help you today? 👋";
+
+        let history = [];
+        let busy = false;
+
+        /* ---------- helpers ---------- */
+        function escapeHtml(t) {
+            return t.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;")
+                    .replace(/"/g, "&quot;").replace(/'/g, "&#39;");
+        }
+
+        // Safe formatting: escape first, then allow links, **bold** and line breaks
+        function formatText(t) {
+            let s = escapeHtml(t);
+            s = s.replace(/(https?:\/\/[^\s<]+)/g,
+                '<a href="$1" target="_blank" rel="noopener noreferrer">$1</a>');
+            s = s.replace(/\*\*(.+?)\*\*/g, "<strong>$1</strong>");
+            return s.replace(/\n/g, "<br>");
+        }
+
+        function timeNow() {
+            return new Date().toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" });
+        }
+
+        function scrollDown() {
+            chatBox.scrollTo({ top: chatBox.scrollHeight, behavior: "smooth" });
+        }
+
+        function addMessage(text, sender, time = timeNow(), save = true) {
+            const wrap = document.createElement("div");
+            wrap.className = `message ${sender}-message`;
+
+            const bubble = document.createElement("div");
+            bubble.className = "bubble";
+            bubble.innerHTML = formatText(text);
+
+            const meta = document.createElement("span");
+            meta.className = "time";
+            meta.textContent = time;
+
+            wrap.append(bubble, meta);
+            chatBox.appendChild(wrap);
+            scrollDown();
+
+            if (save) {
+                history.push({ text, sender, time });
+                try { localStorage.setItem(STORE_KEY, JSON.stringify(history.slice(-50))); } catch (e) {}
+            }
+        }
+
+        function showTyping() {
+            const el = document.createElement("div");
+            el.className = "message bot-message typing";
+            el.id = "typing";
+            el.innerHTML = '<div class="bubble"><span class="dot"></span><span class="dot"></span><span class="dot"></span></div>';
+            chatBox.appendChild(el);
+            scrollDown();
+        }
+
+        function hideTyping() {
+            const el = document.getElementById("typing");
+            if (el) el.remove();
+        }
+
+        function setBusy(state) {
+            busy = state;
+            sendBtn.disabled = state;
+            input.disabled = state;
+            if (!state) input.focus();
+        }
+
+        /* ---------- sending ---------- */
+        async function sendMessage(text) {
+            const message = (text ?? input.value).trim();
+            if (!message || busy) return;
+
+            quick.classList.add("hidden");
+            addMessage(message, "user");
+            input.value = "";
+            setBusy(true);
+            showTyping();
+
+            try {
+                const controller = new AbortController();
+                const timeout = setTimeout(() => controller.abort(), 20000);
+
+                const res = await fetch("/chat", {
+                    method: "POST",
+                    headers: { "Content-Type": "application/json" },
+                    body: JSON.stringify({ message }),
+                    signal: controller.signal
+                });
+                clearTimeout(timeout);
+
+                if (!res.ok) throw new Error("Server error " + res.status);
+                const data = await res.json();
+
+                // small delay so the typing animation feels natural
+                await new Promise(r => setTimeout(r, 500));
+                hideTyping();
+                addMessage(data.reply || "Sorry, I didn't get that.", "bot");
+            } catch (err) {
+                hideTyping();
+                addMessage("Sorry, something went wrong. Please try again. 🙏", "bot");
+            } finally {
+                setBusy(false);
+            }
+        }
+
+        /* ---------- events ---------- */
+        form.addEventListener("submit", e => { e.preventDefault(); sendMessage(); });
+
+        quick.addEventListener("click", e => {
+            if (e.target.classList.contains("chip")) {
+                sendMessage(e.target.textContent.replace(/^\S+\s/, "")); // strip emoji
+            }
+        });
+
+        document.getElementById("clearBtn").addEventListener("click", () => {
+            if (!confirm("Clear the conversation?")) return;
+            history = [];
+            try { localStorage.removeItem(STORE_KEY); } catch (e) {}
+            chatBox.innerHTML = "";
+            addMessage(WELCOME, "bot");
+            quick.classList.remove("hidden");
+        });
+
+        const themeBtn = document.getElementById("themeBtn");
+        function applyTheme(t) {
+            document.documentElement.setAttribute("data-theme", t);
+            try { localStorage.setItem("ai_chat_theme", t); } catch (e) {}
+        }
+        themeBtn.addEventListener("click", () => {
+            const cur = document.documentElement.getAttribute("data-theme");
+            applyTheme(cur === "dark" ? "light" : "dark");
+        });
+
+        /* ---------- init ---------- */
+        (function init() {
+            let theme = "light";
+            try { theme = localStorage.getItem("ai_chat_theme") ||
+                (matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light"); } catch (e) {}
+            applyTheme(theme);
+
+            let saved = [];
+            try { saved = JSON.parse(localStorage.getItem(STORE_KEY) || "[]"); } catch (e) {}
+
+            if (saved.length) {
+                history = saved;
+                saved.forEach(m => addMessage(m.text, m.sender, m.time, false));
+                quick.classList.add("hidden");
+            } else {
+                addMessage(WELCOME, "bot");
+            }
+            input.focus();
+        })();
+
+        /* ---------- parallax + anime eye tracking ---------- */
+        (function parallax() {
+            if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+
+            const layers = [...document.querySelectorAll("[data-depth]")];
+            const card = document.querySelector(".chat-container");
+            const pupils = document.querySelectorAll(".pupil");
+            const canTilt = matchMedia("(hover: hover) and (min-width: 481px)").matches;
+
+            let tx = 0, ty = 0;      // target (-1..1)
+            let cx = 0, cy = 0;      // smoothed current
+            let lastMove = -9999;
+
+            addEventListener("mousemove", e => {
+                tx = (e.clientX / innerWidth - 0.5) * 2;
+                ty = (e.clientY / innerHeight - 0.5) * 2;
+                lastMove = performance.now();
+            });
+
+            function frame(t) {
+                // no mouse (touch devices / idle): gentle automatic drift
+                if (t - lastMove > 3000) {
+                    tx = Math.sin(t / 3500) * 0.6;
+                    ty = Math.cos(t / 4500) * 0.25;
+                }
+                cx += (tx - cx) * 0.06;
+                cy += (ty - cy) * 0.06;
+
+                layers.forEach(el => {
+                    const d = parseFloat(el.dataset.depth);
+                    el.style.setProperty("--tx", (-cx * d * 90).toFixed(1) + "px");
+                    el.style.setProperty("--ty", (-cy * d * 50).toFixed(1) + "px");
+                });
+
+                if (canTilt) {
+                    card.style.setProperty("--ry", (cx * 3).toFixed(2) + "deg");
+                    card.style.setProperty("--rx", (-cy * 3).toFixed(2) + "deg");
+                }
+
+                const pt = `translate(${(cx * 3).toFixed(2)}px, ${(cy * 2.5).toFixed(2)}px)`;
+                pupils.forEach(p => p.style.transform = pt);
+
+                requestAnimationFrame(frame);
+            }
+            requestAnimationFrame(frame);
+        })();
+    </script>
+</body>
+</html>
