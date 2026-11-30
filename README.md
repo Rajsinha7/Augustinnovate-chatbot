@@ -138,10 +138,10 @@ To change the theme colour, edit `--primary` and `--primary-2` at the top of `st
 
 ---
 
-## 👤 Author
+## 👤 Author and Contributions
 
-**Rajsinha7** · [GitHub](https://github.com/Rajsinha7)
-
+**Rajsinha** · [GitHub](https://github.com/Rajsinha7)
+**Manasa Srinivas** · [GitHub](https://github.com/manasasrinivas30)
 ---
 
 <div align="center">
